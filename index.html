@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HealIndia – World-Class Healthcare at Fraction of the Cost</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A4B8C;--blue-light:#E8F0FB;--blue-mid:#3A6EC4;
+  --green:#0E8A5F;--green-light:#E4F5EE;--green-mid:#16A872;
+  --gold:#C4870A;--gold-light:#FDF3DC;
+  --dark:#0D1B2A;--mid:#4A5568;--soft:#718096;--muted:#A0AEC0;
+  --bg:#FAFBFD;--white:#FFFFFF;--border:#E2E8F0;
+  --font-head:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --shadow:0 2px 16px rgba(13,27,42,0.08);
+  --shadow-lg:0 8px 40px rgba(13,27,42,0.13);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);color:var(--dark);background:var(--bg);line-height:1.6;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 32px;}
+.nav-inner{display:flex;align-items:center;height:64px;gap:4px;}
+.logo{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--blue);white-space:nowrap;cursor:pointer;margin-right:12px;}
+.logo span{color:var(--green);}
+.nav-tabs{display:flex;gap:2px;flex:1;overflow-x:auto;}
+.nav-tab{background:none;border:none;font-family:var(--font-body);font-size:13px;color:var(--soft);padding:7px 12px;border-radius:8px;cursor:pointer;transition:all .18s;white-space:nowrap;}
+.nav-tab:hover{color:var(--dark);background:var(--bg);}
+.nav-tab.active{color:var(--blue);font-weight:500;background:var(--blue-light);}
+.nav-right{display:flex;gap:10px;align-items:center;margin-left:auto;flex-shrink:0;}
+.nav-wa{background:#25D366;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.nav-cta{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;white-space:nowrap;}
+.nav-cta:hover{background:#133a70;}
+
+/* ── PAGES ── */
+.page{display:none;animation:fadeIn .28s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SHARED ── */
+.container{max-width:1140px;margin:0 auto;padding:0 28px;}
+.section{padding:64px 0;}
+.section-alt{background:#fff;}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.section-title{font-family:var(--font-head);font-size:30px;font-weight:700;color:var(--dark);margin-bottom:12px;line-height:1.28;}
+.section-sub{font-size:14.5px;color:var(--soft);max-width:540px;line-height:1.7;}
+.section-header{margin-bottom:40px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;border:none;transition:all .18s;}
+.btn-primary{background:var(--blue);color:#fff;}.btn-primary:hover{background:#133a70;}
+.btn-green{background:var(--green);color:#fff;}.btn-green:hover{background:#0a6b49;}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid var(--blue);}.btn-outline:hover{background:var(--blue-light);}
+.btn-white{background:#fff;color:var(--blue);font-weight:600;}.btn-white:hover{background:var(--blue-light);}
+.btn-wa{background:#25D366;color:#fff;}.btn-wa:hover{background:#1da856;}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:500;}
+.tag-blue{background:var(--blue-light);color:var(--blue);}
+.tag-green{background:var(--green-light);color:var(--green);}
+.tag-gold{background:var(--gold-light);color:var(--gold);}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px;}
+input,select,textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--font-body);outline:none;color:var(--dark);background:#fff;transition:border-color .18s;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#EBF2FC 0%,#E6F5EE 60%,#FDF8EC 100%);padding:64px 0 52px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(26,75,140,0.06) 0%,transparent 70%);}
+.hero-inner{display:flex;gap:48px;align-items:flex-start;}
+.hero-text{flex:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:5px 14px;font-size:12px;color:var(--blue);margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.hero-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.7;transform:scale(1.3);}}
+.hero h1{font-family:var(--font-head);font-size:42px;font-weight:700;line-height:1.2;color:var(--dark);margin-bottom:16px;}
+.hero h1 em{font-style:normal;color:var(--green);}
+.hero-desc{font-size:15.5px;color:var(--soft);line-height:1.75;margin-bottom:28px;max-width:490px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;}
+.hero-stat .n{font-family:var(--font-head);font-size:24px;font-weight:700;color:var(--blue);}
+.hero-stat .l{font-size:11.5px;color:var(--soft);margin-top:2px;}
+
+/* LEAD CARD */
+.lead-card{flex:0 0 310px;background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 40px rgba(13,27,42,0.12);}
+.lead-card h3{font-family:var(--font-head);font-size:17px;margin-bottom:5px;}
+.lead-card .lead-sub{font-size:12.5px;color:var(--soft);margin-bottom:18px;}
+.lead-card input,.lead-card select,.lead-card textarea{margin-bottom:9px;}
+.lead-card textarea{height:58px;resize:none;}
+.lead-submit{width:100%;background:var(--green);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;margin-top:4px;}
+.lead-submit:hover{background:#0a6b49;}
+.lead-divider{display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:var(--muted);font-size:11px;}
+.lead-divider::before,.lead-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.lead-wa{width:100%;background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px;font-size:13.5px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;}
+.lead-wa:hover{background:#1da856;}
+.lead-privacy{font-size:11px;color:var(--muted);text-align:center;margin-top:9px;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--dark);padding:18px 0;}
+.trust-inner{display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;}
+.trust-item{text-align:center;}
+.trust-item .tv{font-size:13px;font-weight:600;color:#9FE1CB;}
+.trust-item .tl{font-size:11px;color:#7A9BB5;margin-top:2px;}
+
+/* ── TIMELINE ── */
+.timeline-section{background:#fff;padding:64px 0;}
+.timeline-wrap{position:relative;margin-top:16px;}
+.timeline-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--border);transform:translateX(-50%);}
+.timeline-item{display:flex;gap:32px;align-items:flex-start;margin-bottom:40px;position:relative;}
+.timeline-item:nth-child(even){flex-direction:row-reverse;}
+.timeline-item:nth-child(even) .tl-content{text-align:right;}
+.tl-week{position:absolute;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;white-space:nowrap;z-index:2;top:8px;}
+.tl-content{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px 22px;}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 0 0 2px var(--green);flex-shrink:0;margin-top:14px;position:relative;z-index:2;}
+.tl-content h4{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--dark);}
+.tl-content p{font-size:13px;color:var(--soft);line-height:1.65;}
+.tl-badge{display:inline-block;margin-bottom:8px;font-size:11px;font-weight:600;color:var(--green);background:var(--green-light);border-radius:6px;padding:2px 8px;}
+
+/* ── AFTERCARE ── */
+.aftercare-hero{background:linear-gradient(135deg,#0a5c3e 0%,#0E8A5F 100%);padding:56px 0;color:#fff;}
+.aftercare-hero h1{font-family:var(--font-head);font-size:36px;font-weight:700;margin-bottom:12px;}
+.facility-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.facility-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s;}
+.facility-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.facility-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;}
+.facility-body{padding:18px;}
+.facility-body h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.facility-body p{font-size:13px;color:var(--soft);line-height:1.6;}
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:8px;}
+.safety-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:flex-start;gap:12px;}
+.safety-icon{font-size:22px;flex-shrink:0;}
+.safety-card h4{font-size:13px;font-weight:600;margin-bottom:3px;}
+.safety-card p{font-size:12px;color:var(--soft);line-height:1.5;}
+.recovery-timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:8px;}
+.recovery-day{background:var(--blue-light);border-radius:12px;padding:16px;border-left:4px solid var(--blue);}
+.recovery-day .rday{font-size:11px;font-weight:600;color:var(--blue);margin-bottom:6px;}
+.recovery-day h4{font-size:13px;font-weight:600;margin-bottom:4px;}
+.recovery-day p{font-size:12px;color:var(--soft);line-height:1.5;}
+
+/* ── INSURANCE ── */
+.insurance-hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);padding:56px 0;color:#fff;}
+.insurance-hero h1{font-family:var(--font-head);font-size:36px;font-weight:700;margin-bottom:12px;}
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.coverage-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;transition:box-shadow .2s;}
+.coverage-card:hover{box-shadow:var(--shadow);}
+.coverage-icon{font-size:28px;margin-bottom:12px;}
+.coverage-card h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.coverage-card p{font-size:13px;color:var(--soft);line-height:1.6;}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.faq-q{padding:16px 20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq-q::after{content:'＋';font-size:16px;color:var(--blue);flex-shrink:0;}
+.faq-q.open::after{content:'－';}
+.faq-a{padding:0 20px 16px;font-size:13.5px;color:var(--soft);line-height:1.7;display:none;}
+.faq-a.open{display:block;}
+.insure-band{background:linear-gradient(135deg,var(--blue),#2a6bd4);border-radius:20px;padding:36px;display:flex;align-items:center;gap:32px;color:#fff;margin:40px 0;}
+.insure-band-text h3{font-family:var(--font-head);font-size:22px;margin-bottom:8px;}
+.insure-band-text p{font-size:14px;opacity:.85;line-height:1.65;}
+.insure-band-cta{flex-shrink:0;}
+
+/* ── COUNTRY PAGES ── */
+.country-hero{padding:56px 0;color:#fff;}
+.uk-hero{background:linear-gradient(135deg,#012169 0%,#C8102E 100%);}
+.uae-hero{background:linear-gradient(135deg,#006233 0%,#C8102E 100%);}
+.ng-hero{background:linear-gradient(135deg,#008751 0%,#002868 100%);}
+.country-hero h1{font-family:var(--font-head);font-size:36px;font-weight:700;margin-bottom:10px;}
+.country-pain{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:36px;}
+.pain-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:18px;color:#fff;}
+.pain-card .pain-icon{font-size:24px;margin-bottom:8px;}
+.pain-card h4{font-size:13px;font-weight:600;margin-bottom:4px;}
+.pain-card p{font-size:12px;opacity:.82;line-height:1.5;}
+.country-content{padding:56px 0;}
+.local-doctor-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;gap:20px;align-items:flex-start;margin-bottom:16px;transition:box-shadow .2s;}
+.local-doctor-card:hover{box-shadow:var(--shadow);}
+.local-doc-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;}
+.local-doc-info h3{font-size:15px;font-weight:600;margin-bottom:3px;}
+.local-doc-info .role{font-size:12.5px;color:var(--blue);margin-bottom:4px;font-weight:500;}
+.local-doc-info .loc{font-size:12px;color:var(--soft);margin-bottom:8px;}
+.local-doc-info p{font-size:13px;color:var(--mid);line-height:1.6;}
+.price-table{width:100%;border-collapse:collapse;font-size:13px;}
+.price-table th{background:var(--dark);color:#fff;padding:11px 16px;text-align:left;font-weight:500;}
+.price-table td{padding:11px 16px;border-bottom:1px solid var(--border);}
+.price-table tr:last-child td{border-bottom:none;}
+.price-table tr:nth-child(even) td{background:var(--bg);}
+.price-india{color:var(--green);font-weight:600;}
+
+/* ── TESTIMONIALS DEEP ── */
+.stories-hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);padding:56px 0;color:#fff;}
+.stories-hero h1{font-family:var(--font-head);font-size:36px;font-weight:700;margin-bottom:12px;}
+.testi-deep-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .2s;}
+.testi-deep-card:hover{box-shadow:var(--shadow-lg);}
+.testi-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.testi-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;}
+.testi-name{font-size:14.5px;font-weight:600;}
+.testi-meta{font-size:12px;color:var(--soft);}
+.testi-verified{font-size:11px;color:var(--green);font-weight:500;margin-top:2px;}
+.testi-stars{margin-bottom:10px;}
+.testi-headline{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:10px;font-style:italic;}
+.testi-text{font-size:13.5px;color:var(--mid);line-height:1.75;margin-bottom:14px;}
+.testi-procedure{display:inline-block;font-size:11.5px;background:var(--green-light);color:var(--green);border-radius:6px;padding:3px 10px;font-weight:500;}
+.testi-savings{display:inline-block;font-size:11.5px;background:var(--gold-light);color:var(--gold);border-radius:6px;padding:3px 10px;font-weight:500;margin-left:6px;}
+.testi-hospital{font-size:11.5px;color:var(--blue);margin-top:8px;display:block;}
+.rating-bar{background:var(--green);border-radius:16px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:40px;}
+.rating-num{font-size:56px;font-weight:700;color:#fff;font-family:var(--font-head);}
+.rating-label{font-size:14px;color:rgba(255,255,255,0.85);}
+.rating-stars{font-size:28px;color:#FFE066;letter-spacing:2px;}
+.rating-count{font-size:13px;color:rgba(255,255,255,0.75);}
+
+/* ── DOCTORS ── */
+.doc-hero{background:linear-gradient(135deg,#2D1B6B 0%,#4A3AB5 100%);padding:56px 0;color:#fff;}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.doc-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;transition:all .2s;}
+.doc-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.doc-type{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:6px;margin-bottom:14px;display:inline-block;}
+.doc-type-uk{background:#EEF2FF;color:#3730A3;}
+.doc-type-india{background:var(--green-light);color:var(--green);}
+.doc-avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}
+.doc-card h3{font-size:14.5px;font-weight:600;margin-bottom:4px;}
+.doc-spec{font-size:12.5px;color:var(--blue);margin-bottom:3px;font-weight:500;}
+.doc-hosp{font-size:12px;color:var(--soft);margin-bottom:4px;}
+.doc-exp{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.doc-qual{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:14px;}
+.doc-btn{width:100%;background:var(--blue-light);color:var(--blue);border:none;border-radius:8px;padding:9px;font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;}
+.doc-btn:hover{background:#c5d9f5;}
+.doc-section-title{font-size:16px;font-weight:700;color:var(--dark);margin:40px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px;}
+
+/* ── HOME SECTIONS ── */
+.hosp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+.hosp-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;}
+.hosp-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.hosp-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;}
+.hosp-accred{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.93);border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:600;color:var(--blue);}
+.hosp-body{padding:16px;}
+.hosp-body h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.hosp-loc{font-size:12px;color:var(--soft);margin-bottom:10px;}
+.hosp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.hosp-footer{display:flex;justify-content:space-between;align-items:center;}
+.hosp-btn{font-size:12.5px;color:var(--blue);background:var(--blue-light);border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-family:var(--font-body);}
+
+/* TREAT GRID */
+.treat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.treat-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:all .2s;}
+.treat-card:hover{border-color:var(--blue);box-shadow:var(--shadow-lg);}
+.treat-icon{font-size:32px;margin-bottom:12px;}
+.treat-card h3{font-size:16px;font-weight:600;margin-bottom:6px;}
+.treat-card p{font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:12px;}
+.treat-meta{display:flex;gap:7px;flex-wrap:wrap;}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--blue) 0%,#2a6bd4 100%);padding:60px 0;text-align:center;color:#fff;}
+.cta-band h2{font-family:var(--font-head);font-size:30px;margin-bottom:10px;}
+.cta-band p{font-size:14.5px;opacity:.85;margin-bottom:26px;}
+.cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+
+/* FOOTER */
+.footer{background:var(--dark);color:#7A9BB5;padding:52px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+.footer-brand .logo-f{font-family:var(--font-head);font-size:20px;color:#fff;margin-bottom:10px;}
+.footer-brand .logo-f span{color:#9FE1CB;}
+.footer-brand p{font-size:13px;line-height:1.75;}
+.footer-col h5{font-size:13px;font-weight:600;color:#fff;margin-bottom:13px;}
+.footer-col a{display:block;font-size:13px;margin-bottom:7px;text-decoration:none;color:#7A9BB5;transition:color .15s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:8px;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:500;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:32px;width:420px;max-width:92vw;position:relative;}
+.modal h3{font-family:var(--font-head);font-size:20px;margin-bottom:5px;}
+.modal .modal-sub{font-size:13px;color:var(--soft);margin-bottom:20px;line-height:1.6;}
+.modal input,.modal select{margin-bottom:10px;}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);}
+.modal-divider{display:flex;align-items:center;gap:8px;margin:10px 0 8px;color:var(--muted);font-size:11px;}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.modal-wa{width:100%;background:#25D366;color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;}
+.modal-submit{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;}
+.modal-submit:hover{background:#133a70;}
+.modal-success{display:none;text-align:center;padding:12px 0;}
+.modal-success .check{font-size:48px;margin-bottom:12px;}
+.modal-success h4{font-size:18px;font-weight:600;color:var(--green);margin-bottom:8px;}
+.modal-success p{font-size:13.5px;color:var(--soft);}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;border:none;border-radius:50px;padding:13px 20px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;box-shadow:0 4px 24px rgba(37,211,102,0.45);display:flex;align-items:center;gap:8px;z-index:100;animation:waFloat 3s ease-in-out infinite;}
+@keyframes waFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.wa-float:hover{background:#1da856;animation:none;}
+
+/* COST TABLE */
+.cost-table-wrap{overflow-x:auto;}
+.cost-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+.cost-table th{background:var(--dark);color:#fff;padding:11px 14px;text-align:left;font-weight:500;}
+.cost-table td{padding:11px 14px;border-bottom:1px solid var(--border);}
+.cost-table tr:last-child td{border-bottom:none;}
+.cost-table tr:nth-child(even) td{background:var(--bg);}
+.cost-india{color:var(--green);font-weight:600;}
+.savings-badge{font-size:11px;background:var(--green-light);color:var(--green);border-radius:5px;padding:2px 7px;font-weight:600;}
+
+/* SPEC GRID */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px;}
+.spec-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;transition:border-color .15s;}
+.spec-card:hover{border-color:var(--blue);}
+.spec-icon{font-size:26px;margin-bottom:9px;}
+.spec-card h4{font-size:13px;font-weight:600;margin-bottom:3px;}
+.spec-card p{font-size:11px;color:var(--muted);}
+
+/* COUNTRY TABS */
+.country-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+.country-tab{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:8px 18px;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:all .15s;display:flex;align-items:center;gap:6px;}
+.country-tab:hover,.country-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.country-panel{display:none;}
+.country-panel.active{display:block;}
+
+@media(max-width:860px){
+  .nav-tabs{display:none;}
+  .hero-inner{flex-direction:column;}
+  .lead-card{width:100%;}
+  .hero h1{font-size:30px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1/-1;}
+  .timeline-line{display:none;}
+  .timeline-item,.timeline-item:nth-child(even){flex-direction:column;align-items:flex-start;}
+  .tl-week{position:static;transform:none;display:inline-block;margin-bottom:6px;}
+  .timeline-item:nth-child(even) .tl-content{text-align:left;}
+  .tl-dot{display:none;}
+  .insure-band{flex-direction:column;}
+  .container{padding:0 16px;}
+  .section{padding:44px 0;}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr;}
+  .nav{padding:0 14px;}
+  .rating-bar{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">Heal<span>India</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('home')">Home</button>
+      <button class="nav-tab" onclick="showPage('treatments')">Treatments</button>
+      <button class="nav-tab" onclick="showPage('hospitals')">Hospitals</button>
+      <button class="nav-tab" onclick="showPage('doctors')">Doctors</button>
+      <button class="nav-tab" onclick="showPage('aftercare')">Aftercare</button>
+      <button class="nav-tab" onclick="showPage('insurance')">Insurance</button>
+      <button class="nav-tab" onclick="showPage('cost')">Cost Guide</button>
+      <button class="nav-tab" onclick="showPage('stories')">Patient Stories</button>
+      <button class="nav-tab" onclick="showPage('countries')">By Country</button>
+      <button class="nav-tab" onclick="showPage('about')">About</button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-wa" onclick="openWA()">💬 WhatsApp</button>
+      <button class="nav-cta" onclick="openModal()">Free Consultation</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HOME
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="pulse"></span> Rated Excellent · 40,000+ patients served</div>
+          <h1>World-Class Healthcare<br>at <em>Fraction of the Cost</em></h1>
+          <p class="hero-desc">Connect with India's top hospitals and specialists. Save 60–90% vs USA, UK, or Australia. With end-to-end support — from consultation right through to recovery back home.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="openModal()">Get Free Treatment Plan</button>
+            <button class="btn btn-wa" onclick="openWA()">💬 Chat on WhatsApp</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="n">150+</div><div class="l">Partner Hospitals</div></div>
+            <div class="hero-stat"><div class="n">50+</div><div class="l">Countries Served</div></div>
+            <div class="hero-stat"><div class="n">98%</div><div class="l">Success Rate</div></div>
+            <div class="hero-stat"><div class="n">12 mo</div><div class="l">Post-op Insurance</div></div>
+          </div>
+        </div>
+        <div class="lead-card">
+          <h3>Get a free medical opinion</h3>
+          <p class="lead-sub">Our specialists respond within 24 hours</p>
+          <input type="text" placeholder="Your full name"/>
+          <input type="email" placeholder="Email address"/>
+          <input type="tel" placeholder="Phone / WhatsApp"/>
+          <select><option value="">Select treatment needed</option><option>Cardiac Surgery</option><option>Oncology / Cancer</option><option>Orthopedics / Joint Replacement</option><option>Neurology / Brain Surgery</option><option>Transplant</option><option>Fertility / IVF</option><option>Spine Surgery</option><option>Bariatric / Weight Loss</option><option>Dental</option><option>Cosmetic Surgery</option><option>Other</option></select>
+          <textarea placeholder="Brief description of your condition..."></textarea>
+          <button class="lead-submit" onclick="openModal()">Send My Medical Report →</button>
+          <div class="lead-divider">or reach us instantly</div>
+          <button class="lead-wa" onclick="openWA()">💬 Chat on WhatsApp</button>
+          <p class="lead-privacy">🔒 Your data is safe. We never share your details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item"><div class="tv">JCI Accredited</div><div class="tl">International quality standards</div></div>
+        <div class="trust-item"><div class="tv">NABH Certified</div><div class="tl">India's top hospital accreditation</div></div>
+        <div class="trust-item"><div class="tv">12-Month Insurance</div><div class="tl">Post-surgery cover back home</div></div>
+        <div class="trust-item"><div class="tv">40,000+ Patients</div><div class="tl">Successfully treated worldwide</div></div>
+        <div class="trust-item"><div class="tv">Zero Commission</div><div class="tl">Hospitals pay us, not you</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY INDIA -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">The India Advantage</div>
+        <h2 class="section-title">Why patients choose India for treatment</h2>
+        <p class="section-sub">World-class expertise. No waiting lists. Costs that are 60–90% lower than Western countries.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">💰</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">Massive Cost Savings</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">Pay 60–90% less than in the US, UK, or Australia for the exact same quality of care — driven by India's lower cost of living, not lower standards.</p></div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">🏥</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">JCI-Accredited Hospitals</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">India has more JCI-accredited hospitals than any other country in Asia. Apollo, Medanta, Fortis all meet or exceed international standards.</p></div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">⚡</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">No Wait Lists</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">Surgery scheduled within 7–14 days. No NHS queues, no insurance pre-approvals. While UK patients wait 18 months, our patients are already recovering.</p></div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">🛡️</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">12-Month Post-op Insurance</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">Every HealIndia patient is covered for 12 months post-surgery — for complications, follow-up consultations, and additional treatment. Valid back in your home country.</p></div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">🏨</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">Dedicated Recovery Centre</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">Recover in our purpose-built aftercare facility — 24/7 on-site nurses, physiotherapy, nutritionist meal plans, and safety-fitted rooms. Not a hotel.</p></div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;"><div style="font-size:28px;margin-bottom:12px;">🤝</div><h3 style="font-size:15px;font-weight:600;margin-bottom:7px;">End-to-End Support</h3><p style="font-size:13px;color:var(--soft);line-height:1.65;">From visa, flights, airport pickup, hospital check-in to your Week 6 home follow-up — HealIndia's coordinators handle every single detail.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK-BY-WEEK TIMELINE -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Your Journey</div>
+        <h2 class="section-title">What does your treatment trip look like?</h2>
+        <p class="section-sub">A typical HealIndia journey takes 4–6 weeks from first inquiry to flying home. Here's exactly what to expect.</p>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-line"></div>
+        <div class="timeline-item">
+          <div class="tl-content">
+            <div class="tl-badge">Before You Travel</div>
+            <h4>📋 Share your reports & get matched</h4>
+            <p>Upload your medical reports and scans. Our clinical team triages your case within 24 hours and matches you to the right hospital and surgeon. You receive a firm, all-inclusive cost estimate — no surprises.</p>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-week">Week 1</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-badge">Pre-Travel</div>
+            <h4>🛂 Visa, flights & logistics arranged</h4>
+            <p>We apply for your e-Medical Visa (approved in 3–5 days). We book your flights, arrange airport pickup, and set up your hospital-adjacent accommodation. A companion can travel with you — rooms accommodate two.</p>
+          </div>
+          <div class="tl-week">Week 2</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-content">
+            <div class="tl-badge">In India</div>
+            <h4>👨‍⚕️ Pre-op consultation & tests</h4>
+            <p>On arrival, you meet your surgeon in person, complete any pre-operative tests, and are admitted to the hospital. Your dedicated case manager is with you throughout — for interpretation, family updates, and any questions.</p>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-week">Week 3</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-badge">Surgery & Hospital Stay</div>
+            <h4>🏥 Procedure & in-hospital recovery</h4>
+            <p>Your surgery is performed. You recover in a private room with 24/7 nursing care. The hospital stay typically runs 3–7 days depending on the procedure. Your family back home receives daily updates.</p>
+          </div>
+          <div class="tl-week">Week 4</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-content">
+            <div class="tl-badge">Post-Surgery</div>
+            <h4>🏨 Dedicated aftercare facility</h4>
+            <p>You move to our purpose-built recovery centre — not a hotel. Physiotherapy begins. A nutritionist designs your meal plan. A doctor and nurse are on-site 24/7. Your companion stays with you. Safety-fitted rooms with grab bars, wheelchair access, and an emergency call system.</p>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-week">Week 5</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-content" style="background:transparent;border:none;"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-badge">Home</div>
+            <h4>🏡 Fly home — covered for 12 months</h4>
+            <p>You fly home with a full discharge summary and a personalised recovery plan. Your 12-month post-surgery insurance activates the moment you leave India. Week 6 and Month 8 follow-up consultations are included and can be conducted remotely or with a local GP we connect you to.</p>
+          </div>
+          <div class="tl-week">Week 6–7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFTERCARE PREVIEW -->
+  <section class="section section-alt">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+        <div>
+          <div class="eyebrow">Dedicated Recovery Centre</div>
+          <h2 class="section-title">We built a recovery facility. Not a hotel room.</h2>
+          <p style="font-size:14.5px;color:var(--soft);line-height:1.75;margin-bottom:20px;">The biggest patient fear about medical tourism isn't the surgery — it's what happens after. Our purpose-built aftercare centre exists to answer that fear directly.</p>
+          <div style="display:grid;gap:12px;margin-bottom:24px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--green);font-size:16px;">✓</span> 24/7 on-site doctor and nursing team</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--green);font-size:16px;">✓</span> Physiotherapy centre on the premises</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--green);font-size:16px;">✓</span> Nutritionist-designed meal plans</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--green);font-size:16px;">✓</span> Safety-fitted rooms (grab bars, emergency call, wheelchair access)</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--green);font-size:16px;">✓</span> Companion rooms — your family can stay with you</div>
+          </div>
+          <button class="btn btn-green" onclick="showPage('aftercare')">Explore the Aftercare Centre →</button>
+        </div>
+        <div style="background:linear-gradient(135deg,var(--green-light),var(--blue-light));border-radius:20px;padding:36px;text-align:center;">
+          <div style="font-size:64px;margin-bottom:12px;">🏨</div>
+          <div style="font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--dark);margin-bottom:8px;">Purpose-Built Recovery</div>
+          <p style="font-size:13.5px;color:var(--soft);line-height:1.7;">Medical-grade rooms. Clinical staff. Physio. Nutrition. All in one dedicated facility — so you recover safely before flying home.</p>
+          <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:700;color:var(--green);">24/7</div><div style="font-size:11px;color:var(--soft);">Medical Staff</div></div>
+            <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:700;color:var(--blue);">5★</div><div style="font-size:11px;color:var(--soft);">Rated by Patients</div></div>
+            <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:700;color:var(--blue);">Physio</div><div style="font-size:11px;color:var(--soft);">On-site daily</div></div>
+            <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:700;color:var(--green);">+1 Guest</div><div style="font-size:11px;color:var(--soft);">Companion room</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSURANCE PREVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="insure-band">
+        <div style="font-size:52px;flex-shrink:0;">🛡️</div>
+        <div class="insure-band-text">
+          <h3>12-Month Post-Surgery Insurance — included with every HealIndia package</h3>
+          <p>If complications arise after you return home — infections, blood clots, implant issues — you're covered. Follow-up consultations in your home country are included. This is what sets HealIndia apart from any other platform.</p>
+        </div>
+        <div class="insure-band-cta">
+          <button class="btn btn-white" onclick="showPage('insurance')">Learn About Insurance →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Patient Stories</div>
+        <h2 class="section-title">Real patients. Real outcomes.</h2>
+      </div>
+      <div class="rating-bar">
+        <div><div class="rating-num">4.9</div><div class="rating-stars">★★★★★</div><div class="rating-count">Based on 1,200+ verified reviews</div></div>
+        <div style="color:rgba(255,255,255,0.85);max-width:420px;font-size:14px;line-height:1.7;">"The single most consistent thing patients tell us: they felt more cared for as a patient in India than they ever did back home."<br><span style="font-size:12px;opacity:.7;">— HealIndia Patient Relations Team</span></div>
+        <button class="btn btn-white" onclick="showPage('stories')">Read all stories →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;">
+        <div class="testi-deep-card">
+          <div class="testi-top"><div class="testi-avatar" style="background:var(--blue-light);color:var(--blue);">JM</div><div><div class="testi-name">James Mitchell</div><div class="testi-meta">🇦🇺 Melbourne, Australia</div><div class="testi-verified">✓ Verified patient</div></div></div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-headline">"I saved $112,000. And I got better care than I would have at home."</div>
+          <div class="testi-text">"I was quoted $120,000 for my heart bypass in Australia with a 4-month wait. HealIndia arranged everything at Medanta for $7,800. The surgeon personally met with me before and after the procedure. The aftercare facility was incredible — I had a physiotherapist every morning and a nutritionist who designed every meal. I flew home 12 days after surgery, fully covered by insurance."</div>
+          <span class="testi-procedure">Cardiac Bypass Surgery · Medanta, Gurugram</span>
+          <span class="testi-savings">Saved $112,000</span>
+        </div>
+        <div class="testi-deep-card">
+          <div class="testi-top"><div class="testi-avatar" style="background:var(--green-light);color:var(--green);">FA</div><div><div class="testi-name">Fatima Al-Rashidi</div><div class="testi-meta">🇴🇲 Muscat, Oman</div><div class="testi-verified">✓ Verified patient</div></div></div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-headline">"After two failed IVF cycles at home, India gave us our miracle."</div>
+          <div class="testi-text">"We tried IVF twice in Oman — both failed. The emotional toll was unbearable. A friend mentioned HealIndia. Within 48 hours I had a video call with Dr. Priya in Chennai. She was the first doctor who actually listened. Our third cycle worked. I'm now 28 weeks pregnant. My husband cried when he saw the scan. We will never forget what HealIndia made possible."</div>
+          <span class="testi-procedure">IVF / ICSI · Apollo Hospitals, Chennai</span>
+        </div>
+        <div class="testi-deep-card">
+          <div class="testi-top"><div class="testi-avatar" style="background:#EEEDFE;color:#534AB7;">RB</div><div><div class="testi-name">Robert Beaumont</div><div class="testi-meta">🇬🇧 Manchester, UK</div><div class="testi-verified">✓ Verified patient</div></div></div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-headline">"18 months on the NHS waiting list. HealIndia had me in surgery in 3 weeks."</div>
+          <div class="testi-text">"Constant knee pain for two years. My NHS consultant told me I'd wait another 18 months minimum. I can't describe the desperation. HealIndia arranged both knees replaced at Fortis — total cost £4,900 including the aftercare stay. The recovery centre had grab bars in the bathroom, a physio who came twice daily, and the food was genuinely excellent. I walked 5km this morning. I'm 63."</div>
+          <span class="testi-procedure">Bilateral Knee Replacement · Fortis, Gurugram</span>
+          <span class="testi-savings">Saved £31,000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to start your journey?</h2>
+      <p>Get a free medical opinion within 24 hours. Or chat with us on WhatsApp right now.</p>
+      <div class="cta-btns">
+        <button class="btn btn-white" onclick="openModal()">Get Free Opinion Now</button>
+        <button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Us Now</button>
+        <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5);" onclick="showPage('cost')">View Cost Guide →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     AFTERCARE PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-aftercare">
+  <div class="aftercare-hero">
+    <div class="container">
+      <div class="eyebrow" style="color:#9FE1CB;">Recovery That's Actually Medical</div>
+      <h1>Our Dedicated Aftercare Centre</h1>
+      <p style="font-size:15px;opacity:.85;max-width:560px;line-height:1.7;margin-top:10px;">We built a purpose-designed post-surgery recovery facility. Not a hotel. A clinical environment where you heal safely before flying home — with your companion by your side.</p>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+        <button class="btn btn-white" onclick="openModal()">Book a Recovery Stay →</button>
+        <button class="btn btn-wa" onclick="openWA()">💬 Ask Us Anything</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Why It Matters</div>
+        <h2 class="section-title">The gap most medical travel platforms ignore</h2>
+        <p class="section-sub">Most platforms send you to hospital, then leave you in a hotel room to recover. We built something better — because recovery is when complications most often occur.</p>
+      </div>
+      <div class="facility-grid">
+        <div class="facility-card"><div class="facility-img" style="background:var(--blue-light);">👨‍⚕️</div><div class="facility-body"><h3>24/7 On-Site Doctor & Nurse</h3><p>A trained doctor and nursing team are on-site around the clock. If you have pain, a fever, or any concern at 3am, help is steps away — not a phone call to a call centre.</p></div></div>
+        <div class="facility-card"><div class="facility-img" style="background:var(--green-light);">🏋️</div><div class="facility-body"><h3>Physiotherapy Centre</h3><p>Our in-house physiotherapist creates a personalised rehabilitation plan and works with you daily. Particularly important for joint replacement, spine, and cardiac patients.</p></div></div>
+        <div class="facility-card"><div class="facility-img" style="background:var(--gold-light);">🍽️</div><div class="facility-body"><h3>Nutritionist-Designed Meals</h3><p>A clinical nutritionist designs your meal plan based on your procedure and recovery needs. Every meal is prepared fresh, accounting for dietary restrictions and cultural preferences.</p></div></div>
+        <div class="facility-card"><div class="facility-img" style="background:#F3E8FF;">🛏️</div><div class="facility-body"><h3>Recovery-Optimised Rooms</h3><p>Rooms are designed for post-surgical patients — adjustable beds, climate control, ample space for mobility aids, and natural light to support healing.</p></div></div>
+        <div class="facility-card"><div class="facility-img" style="background:var(--blue-light);">👨‍👩‍👧</div><div class="facility-body"><h3>Companion Rooms</h3><p>Your family member or partner is welcome to stay with you. Companion beds are in every room. We believe healing together is healing better.</p></div></div>
+        <div class="facility-card"><div class="facility-img" style="background:var(--green-light);">🤝</div><div class="facility-body"><h3>Dedicated Concierge</h3><p>A personal concierge handles your daily needs — local sim card, currency exchange, laundry, translation services, and booking any local visits for your companion.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Safety First</div>
+        <h2 class="section-title">Built-in safety features throughout the facility</h2>
+        <p class="section-sub">Every detail of our facility is designed with post-surgical patients in mind — particularly those recovering from joint replacement, cardiac, or spine procedures.</p>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card"><div class="safety-icon">🔧</div><div><h4>Handrails & Grab Bars</h4><p>Extra support for balance and stability in corridors, bathrooms, and all key areas</p></div></div>
+        <div class="safety-card"><div class="safety-icon">🪑</div><div><h4>Shower Chairs</h4><p>Allows safer, seated bathing for patients with limited post-op mobility</p></div></div>
+        <div class="safety-card"><div class="safety-icon">🛡️</div><div><h4>Anti-Skid Flooring</h4><p>Prevents slips and falls in bathrooms and all wet areas throughout the facility</p></div></div>
+        <div class="safety-card"><div class="safety-icon">♿</div><div><h4>Wheelchair-Friendly</h4><p>Wide doorways, ramps, and open layouts designed for full wheelchair navigation</p></div></div>
+        <div class="safety-card"><div class="safety-icon">🔔</div><div><h4>Emergency Call System</h4><p>Bedside emergency call buttons with immediate response from on-site nursing staff</p></div></div>
+        <div class="safety-card"><div class="safety-icon">🌡️</div><div><h4>Daily Vitals Monitoring</h4><p>Blood pressure, temperature, oxygen saturation checked and logged every morning</p></div></div>
+        <div class="safety-card"><div class="safety-icon">💊</div><div><h4>Medication Management</h4><p>Our nurse administers and tracks all post-operative medications on schedule</p></div></div>
+        <div class="safety-card"><div class="safety-icon">📡</div><div><h4>Family Video Updates</h4><p>Daily video check-in organised for your family back home so they can see your progress</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Day by Day</div>
+        <h2 class="section-title">What a typical recovery week looks like</h2>
+        <p class="section-sub">This is a typical schedule for a knee or hip replacement patient. Your plan is personalised by our doctor and physiotherapist based on your specific procedure.</p>
+      </div>
+      <div class="recovery-timeline">
+        <div class="recovery-day"><div class="rday">DAY 1</div><h4>Arrival & Settle</h4><p>Admission, room orientation, vitals check, pain assessment, first nutritionist meal, rest</p></div>
+        <div class="recovery-day"><div class="rday">DAY 2</div><h4>First Physio Session</h4><p>Gentle mobility assessment, breathing exercises, first short walk with physiotherapist support</p></div>
+        <div class="recovery-day"><div class="rday">DAY 3–4</div><h4>Active Rehab Begins</h4><p>Daily physiotherapy sessions, increasing mobility exercises, nutritious meals, daily vitals monitoring</p></div>
+        <div class="recovery-day"><div class="rday">DAY 5–6</div><h4>Building Strength</h4><p>Stair practice begins, strength exercises, wound check, family video call update, wound dressing</p></div>
+        <div class="recovery-day"><div class="rday">DAY 7</div><h4>Discharge Review</h4><p>Surgeon review, clearance assessment, discharge summary prepared, flight suitability sign-off</p></div>
+        <div class="recovery-day"><div class="rday">HOME</div><h4>Back Home & Covered</h4><p>12-month insurance active, Week 6 follow-up scheduled, recovery plan sent to your home GP</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Recover properly. Fly home with confidence.</h2>
+      <p>Our aftercare is included in every HealIndia treatment package. Ask us about your specific procedure.</p>
+      <div class="cta-btns">
+        <button class="btn btn-white" onclick="openModal()">Get a Quote Including Aftercare</button>
+        <button class="btn btn-wa" onclick="openWA()">💬 Ask About Aftercare on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INSURANCE PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-insurance">
+  <div class="insurance-hero">
+    <div class="container">
+      <div class="eyebrow" style="color:#9FE1CB;">Peace of Mind, Included</div>
+      <h1>12-Month Post-Surgery Insurance</h1>
+      <p style="font-size:15px;opacity:.85;max-width:560px;line-height:1.7;margin-top:10px;">Every HealIndia patient is covered for 12 months after their surgery — for complications, follow-up care, and additional treatment. Valid in your home country. Because your healing doesn't stop when you fly home.</p>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+        <button class="btn btn-white" onclick="openModal()">Get Covered with Your Package →</button>
+        <button class="btn btn-wa" onclick="openWA()">💬 Ask About Insurance</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">What's Covered</div>
+        <h2 class="section-title">Comprehensive protection from day one back home</h2>
+        <p class="section-sub">Our post-surgery insurance covers the complications that keep patients awake at night — and makes sure you never have to choose between your health and your finances.</p>
+      </div>
+      <div class="coverage-grid">
+        <div class="coverage-card"><div class="coverage-icon">🦠</div><h3>Post-Surgical Infections</h3><p>Treatment costs for infections arising within 12 months of your procedure are fully covered — including antibiotics, re-admission, and any corrective surgery required.</p></div>
+        <div class="coverage-card"><div class="coverage-icon">🩸</div><h3>Blood Clots (DVT/PE)</h3><p>Deep vein thrombosis and pulmonary embolism are recognised post-surgical risks. Your cover includes diagnosis, medication, and treatment costs in your home country.</p></div>
+        <div class="coverage-card"><div class="coverage-icon">🦴</div><h3>Implant Complications</h3><p>If an implant (joint, dental, cardiac) fails or causes complications within 12 months, corrective treatment costs are covered under your policy.</p></div>
+        <div class="coverage-card"><div class="coverage-icon">🩺</div><h3>Follow-Up Consultations</h3><p>Week 6 and Month 8 specialist consultations are included — either with an Indian surgeon via video call or with a local specialist we connect you to in your home country.</p></div>
+        <div class="coverage-card"><div class="coverage-icon">🔬</div><h3>Diagnostic Tests</h3><p>Blood tests, scans, and imaging required to monitor your recovery in your home country are covered up to the policy limit.</p></div>
+        <div class="coverage-card"><div class="coverage-icon">🌍</div><h3>Global Coverage</h3><p>Valid anywhere in the world — UK, USA, UAE, Nigeria, Australia. Our network of third-party administrators processes claims in your home country quickly and fairly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+        <div>
+          <div class="section-header">
+            <div class="eyebrow">Common Questions</div>
+            <h2 class="section-title">Insurance FAQs</h2>
+          </div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What does the 12-month insurance cover?</div><div class="faq-a">Our insurance covers post-surgical complications including infections, blood clots, nerve damage, implant issues, chronic pain, and post-operative evaluations — along with follow-up treatments both in India and in your home country.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is the insurance valid once I return home?</div><div class="faq-a">Yes. The insurance provides comprehensive coverage for surgeries performed in India, including follow-up care and complications, even after you return to the UK, UAE, Nigeria, or anywhere else.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I make a claim?</div><div class="faq-a">Contact your assigned HealIndia coordinator or our 24/7 helpline. We guide you through the claims process using our network of empanelled doctors and global Third-Party Administrators (TPAs).</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Does the insurance cover consultations with local doctors at home?</div><div class="faq-a">Yes. Follow-up consultations with specialists in your home country — including our standard Week 6 and Month 8 follow-ups — are included in the policy.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are there additional costs for the insurance?</div><div class="faq-a">Our 12-month insurance is included as part of every HealIndia treatment package. Specific high-risk procedures may require a small supplemental premium. Rest assured, your coordinator will be fully transparent about this upfront.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if I need to travel back to India for corrective treatment?</div><div class="faq-a">In cases where corrective surgery is required and can only be performed in India, our policy includes repatriation cover for the return trip. This is assessed case by case.</div></div>
+        </div>
+        <div>
+          <div class="section-header">
+            <div class="eyebrow">The Claim Process</div>
+            <h2 class="section-title">Simple, stress-free claims</h2>
+          </div>
+          <div style="display:grid;gap:14px;">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;"><div style="width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">1</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:5px;">Contact your coordinator</h4><p style="font-size:13px;color:var(--soft);line-height:1.6;">Call, WhatsApp, or email your dedicated HealIndia coordinator at any time. 24/7 helpline available.</p></div></div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;"><div style="width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">2</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:5px;">Share medical documents</h4><p style="font-size:13px;color:var(--soft);line-height:1.6;">Upload any reports, prescriptions or doctor's notes. Our clinical team reviews within 24 hours.</p></div></div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;"><div style="width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">3</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:5px;">We activate the TPA</h4><p style="font-size:13px;color:var(--soft);line-height:1.6;">Our global Third-Party Administrator in your country processes the claim and arranges cover for your treatment.</p></div></div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;"><div style="width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">✓</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:5px;">You get the care you need</h4><p style="font-size:13px;color:var(--soft);line-height:1.6;">Treatment is arranged and costs are covered or reimbursed per policy terms. No stress. No surprises.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Heal with complete confidence.</h2>
+      <p>Every HealIndia package includes 12 months of post-surgery insurance. Get your free treatment plan today.</p>
+      <div class="cta-btns">
+        <button class="btn btn-white" onclick="openModal()">Get My Free Treatment Plan</button>
+        <button class="btn btn-wa" onclick="openWA()">💬 Ask About Coverage</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COUNTRIES PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-countries">
+  <div style="background:var(--dark);padding:48px 0;color:#fff;">
+    <div class="container">
+      <div class="eyebrow" style="color:#9FE1CB;">Tailored for You</div>
+      <h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">HealIndia — By Country</h1>
+      <p style="font-size:14.5px;opacity:.82;max-width:540px;line-height:1.7;">The challenges are different in every country. We've tailored our approach, our messaging, our local partner doctors, and our pricing to speak directly to patients from each of our key markets.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="country-tabs">
+        <button class="country-tab active" onclick="showCountry('uk')">🇬🇧 United Kingdom</button>
+        <button class="country-tab" onclick="showCountry('uae')">🇦🇪 UAE & Gulf</button>
+        <button class="country-tab" onclick="showCountry('nigeria')">🇳🇬 Nigeria & Africa</button>
+        <button class="country-tab" onclick="showCountry('usa')">🇺🇸 USA & Canada</button>
+        <button class="country-tab" onclick="showCountry('sea')">🌏 SE Asia</button>
+      </div>
+
+      <!-- UK -->
+      <div class="country-panel active" id="country-uk">
+        <div style="background:linear-gradient(135deg,#012169,#C8102E);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px;">
+          <h2 style="font-family:var(--font-head);font-size:26px;font-weight:700;margin-bottom:8px;">🇬🇧 For UK Patients: Skip the NHS Queue</h2>
+          <p style="font-size:14px;opacity:.85;max-width:560px;line-height:1.7;">NHS waiting lists have reached 7.6 million. Private care in the UK costs up to £40,000+ for common procedures. India offers the same quality — without the wait, at 60–80% less.</p>
+        </div>
+        <div class="country-pain" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:28px;">
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">⏳</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">18-Month Wait</h4><p style="font-size:12px;color:var(--soft);">Average NHS wait for elective surgery</p></div>
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">💸</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">£40,000+</h4><p style="font-size:12px;color:var(--soft);">Private knee replacement in UK</p></div>
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">📋</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">7.6M</h4><p style="font-size:12px;color:var(--soft);">People on NHS waiting list</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">✈️</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">7–14 Days</h4><p style="font-size:12px;color:var(--soft);">Time to surgery with HealIndia</p></div>
+        </div>
+
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;color:var(--dark);">UK Procedures & Prices (in GBP)</h3>
+        <div class="cost-table-wrap" style="margin-bottom:32px;">
+          <table class="cost-table">
+            <thead><tr><th>Procedure</th><th>NHS Wait</th><th>UK Private</th><th>🇮🇳 HealIndia (incl. aftercare)</th><th>You Save</th></tr></thead>
+            <tbody>
+              <tr><td>Knee Replacement</td><td>12–18 months</td><td>£16,000–£22,000</td><td class="cost-india">£4,500–£6,000</td><td><span class="savings-badge">Save up to £16K</span></td></tr>
+              <tr><td>Hip Replacement</td><td>12–18 months</td><td>£14,000–£20,000</td><td class="cost-india">£4,000–£5,500</td><td><span class="savings-badge">Save up to £15K</span></td></tr>
+              <tr><td>Cardiac Bypass</td><td>6–12 months</td><td>£40,000–£55,000</td><td class="cost-india">£5,000–£7,000</td><td><span class="savings-badge">Save up to £48K</span></td></tr>
+              <tr><td>IVF Cycle (donor)</td><td>2–3 years</td><td>£8,000–£14,000</td><td class="cost-india">£3,000–£4,500</td><td><span class="savings-badge">Save up to £10K</span></td></tr>
+              <tr><td>Dental Implants (3)</td><td>N/A</td><td>£7,000–£10,000</td><td class="cost-india">£2,000–£3,000</td><td><span class="savings-badge">Save up to £7K</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;color:var(--dark);">UK Partner Doctors</h3>
+        <p style="font-size:13px;color:var(--soft);margin-bottom:18px;">We work with UK-based Indian-origin doctors who conduct your pre-travel consultation and Week 6 post-op follow-up — so you feel supported at home too.</p>
+        <div class="local-doctor-card"><div class="local-doc-avatar" style="background:#EEF2FF;color:#3730A3;">DR</div><div class="local-doc-info"><h3>Dr. Ritu Sharma</h3><div class="role">Orthopaedic Consultant</div><div class="loc">📍 Birmingham, UK</div><p>FRCS (Orth), trained at University of Birmingham. Conducts pre-travel consultations for HealIndia UK patients and co-ordinates your NHS GP post-op handover.</p></div></div>
+        <div class="local-doctor-card"><div class="local-doc-avatar" style="background:#E4F5EE;color:var(--green);">PB</div><div class="local-doc-info"><h3>Dr. Priya Bhatia</h3><div class="role">Reproductive Medicine Specialist</div><div class="loc">📍 London, UK</div><p>MRCOG, works alongside India IVF teams to review UK patient histories. Available for pre-IVF consultation and post-transfer pregnancy monitoring in London.</p></div></div>
+        <div style="margin-top:24px;"><button class="btn btn-primary" onclick="openModal()">Book UK Pre-Travel Consultation →</button></div>
+      </div>
+
+      <!-- UAE -->
+      <div class="country-panel" id="country-uae">
+        <div style="background:linear-gradient(135deg,#006233,#C8102E);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px;">
+          <h2 style="font-family:var(--font-head);font-size:26px;font-weight:700;margin-bottom:8px;">🇦🇪 For Gulf Patients: World-Class, Closer to Home</h2>
+          <p style="font-size:14px;opacity:.85;max-width:560px;line-height:1.7;">Gulf residents already trust India for complex care. India's top hospitals see more Gulf patients than any other international group. HealIndia makes the journey seamless — in Arabic, in your time zone, at your comfort level.</p>
+        </div>
+        <div class="country-pain" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:28px;">
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">✈️</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">3-Hour Flight</h4><p style="font-size:12px;color:var(--soft);">Dubai to Delhi — closer than Europe</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🕌</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">Arabic Support</h4><p style="font-size:12px;color:var(--soft);">Arabic-speaking coordinators throughout</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🍽️</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">Halal Meals</h4><p style="font-size:12px;color:var(--soft);">Halal catering available throughout stay</p></div>
+          <div style="background:var(--gold-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">💰</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">60% Less</h4><p style="font-size:12px;color:var(--soft);">vs UAE private hospital costs</p></div>
+        </div>
+        <div class="local-doctor-card"><div class="local-doc-avatar" style="background:var(--gold-light);color:var(--gold);">AK</div><div class="local-doc-info"><h3>Dr. Ahmed Al-Kaabi</h3><div class="role">HealIndia Gulf Liaison — Dubai</div><div class="loc">📍 Dubai Healthcare City, UAE</div><p>Bilingual (Arabic/English) physician who conducts Gulf patient pre-travel consultations and co-ordinates with India hospital teams. Former Cleveland Clinic Abu Dhabi.</p></div></div>
+        <div style="margin-top:24px;"><button class="btn btn-primary" onclick="openModal()">تحدث مع منسق الخليج (Book Gulf Consultation) →</button></div>
+      </div>
+
+      <!-- Nigeria -->
+      <div class="country-panel" id="country-nigeria">
+        <div style="background:linear-gradient(135deg,#008751,#002868);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px;">
+          <h2 style="font-family:var(--font-head);font-size:26px;font-weight:700;margin-bottom:8px;">🇳🇬 For Nigerian & African Patients: Life-Saving Care, Accessible</h2>
+          <p style="font-size:14px;opacity:.85;max-width:560px;line-height:1.7;">Nigeria sends more patients to India for treatment than almost any other African country. The reason is simple: India has the specialists Nigeria doesn't yet have — and HealIndia makes the process completely manageable.</p>
+        </div>
+        <div class="country-pain" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:28px;">
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🏥</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">Limited Specialists</h4><p style="font-size:12px;color:var(--soft);">Nigeria has 1 doctor per 2,500 people</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">💊</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">No Cardiac Surgeons</h4><p style="font-size:12px;color:var(--soft);">Advanced procedures unavailable locally</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">✈️</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">Direct Flights</h4><p style="font-size:12px;color:var(--soft);">Lagos–Delhi, Lagos–Mumbai direct</p></div>
+          <div style="background:var(--gold-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🤝</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">3,400+ Nigerians</h4><p style="font-size:12px;color:var(--soft);">Treated via HealIndia network</p></div>
+        </div>
+        <div class="local-doctor-card"><div class="local-doc-avatar" style="background:var(--green-light);color:var(--green);">CO</div><div class="local-doc-info"><h3>Dr. Chukwuemeka Obi</h3><div class="role">HealIndia Nigeria Liaison — Lagos</div><div class="loc">📍 Victoria Island, Lagos, Nigeria</div><p>Nigerian-trained physician with 15 years experience. Personally guides Nigerian patients through the India medical journey — from report review to visa, flights, and in-India coordination.</p></div></div>
+        <p style="font-size:13px;color:var(--soft);margin:16px 0;">📱 WhatsApp is the fastest way to reach us from Nigeria: <strong>+91 98765 43210</strong></p>
+        <div style="margin-top:8px;"><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Our Nigeria Team</button></div>
+      </div>
+
+      <!-- USA -->
+      <div class="country-panel" id="country-usa">
+        <div style="background:linear-gradient(135deg,#002868,#BF0A30);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px;">
+          <h2 style="font-family:var(--font-head);font-size:26px;font-weight:700;margin-bottom:8px;">🇺🇸 For US & Canadian Patients: Care Without the Medical Debt</h2>
+          <p style="font-size:14px;opacity:.85;max-width:560px;line-height:1.7;">8 million Americans are uninsured. Even with insurance, a heart bypass can trigger $40,000+ in out-of-pocket costs. India's hospitals offer the same procedures, the same technology, and the same outcomes — at 5–10% of US prices.</p>
+        </div>
+        <div class="cost-table-wrap" style="margin-bottom:28px;">
+          <table class="cost-table">
+            <thead><tr><th>Procedure</th><th>US Average (with insurance OOP)</th><th>US Uninsured</th><th>🇮🇳 HealIndia (all-in USD)</th></tr></thead>
+            <tbody>
+              <tr><td>Cardiac Bypass</td><td>$20,000–$40,000</td><td>$130,000</td><td class="cost-india">$7,000–$10,000</td></tr>
+              <tr><td>Knee Replacement</td><td>$8,000–$15,000</td><td>$45,000</td><td class="cost-india">$5,000–$7,500</td></tr>
+              <tr><td>Cancer Treatment (6 cycles)</td><td>$25,000–$60,000</td><td>$90,000+</td><td class="cost-india">$12,000–$20,000</td></tr>
+              <tr><td>IVF Cycle</td><td>$12,000–$20,000</td><td>$20,000</td><td class="cost-india">$3,000–$4,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;"><button class="btn btn-primary" onclick="openModal()">Get My Free US Cost Comparison →</button></div>
+      </div>
+
+      <!-- SE Asia -->
+      <div class="country-panel" id="country-sea">
+        <div style="background:linear-gradient(135deg,#003580,#C8102E);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px;">
+          <h2 style="font-family:var(--font-head);font-size:26px;font-weight:700;margin-bottom:8px;">🌏 For SE Asian Patients: India's Quality, Asia's Convenience</h2>
+          <p style="font-size:14px;opacity:.85;max-width:560px;line-height:1.7;">Patients from Singapore, Malaysia, Indonesia, and Bangladesh are increasingly choosing India over domestic private hospitals — for complex procedures where India's specialist depth and technology edge is decisive.</p>
+        </div>
+        <div class="country-pain" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:28px;">
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">✈️</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">4–5 Hour Flight</h4><p style="font-size:12px;color:var(--soft);">Singapore/KL to Chennai or Delhi</p></div>
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🧬</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">Specialist Depth</h4><p style="font-size:12px;color:var(--soft);">Complex transplant, neuro & onco expertise</p></div>
+          <div style="background:var(--blue-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">💰</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">50% Less</h4><p style="font-size:12px;color:var(--soft);">vs Singapore private hospital costs</p></div>
+          <div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px;"><div style="font-size:20px;margin-bottom:6px;">🌐</div><h4 style="font-size:13px;font-weight:600;margin-bottom:3px;color:var(--dark);">English Fluent</h4><p style="font-size:12px;color:var(--soft);">All partner hospitals English-speaking</p></div>
+        </div>
+        <div style="margin-top:8px;"><button class="btn btn-primary" onclick="openModal()">Connect With Our SE Asia Team →</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TREATMENTS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-treatments">
+  <div style="background:linear-gradient(135deg,var(--blue),#2563a8);padding:52px 0;color:#fff;">
+    <div class="container">
+      <div class="eyebrow" style="color:#9FE1CB;">All Specialties</div>
+      <h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">Treatments & Specialties</h1>
+      <p style="font-size:14.5px;opacity:.85;max-width:540px;line-height:1.7;">Covering 50+ medical specialties. Every treatment comes with our end-to-end support, aftercare facility access, and 12-month post-surgery insurance.</p>
+    </div>
+  </div>
+  <section class="section"><div class="container"><div class="treat-grid">
+    <div class="treat-card"><div class="treat-icon">🫀</div><h3>Cardiac Surgery</h3><p>Bypass, valve replacement, angioplasty, TAVR. India performs more cardiac surgeries than any country outside the US — at 5–10% of US prices.</p><div class="treat-meta"><span class="tag tag-green">From $5,500</span><span class="tag tag-blue">JCI Hospitals</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🦴</div><h3>Orthopedics & Joint Replacement</h3><p>Knee, hip, shoulder replacement. Robotic surgery available. ACL reconstruction, spinal fusion. Same implants as the UK and US.</p><div class="treat-meta"><span class="tag tag-green">From $4,500</span><span class="tag tag-blue">Robotic Surgery</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🧠</div><h3>Neurology & Brain Surgery</h3><p>Brain tumours, spinal cord, epilepsy surgery, deep brain stimulation. Gamma Knife and CyberKnife available at partner hospitals.</p><div class="treat-meta"><span class="tag tag-green">From $6,000</span><span class="tag tag-blue">Gamma Knife</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🩺</div><h3>Oncology & Cancer Treatment</h3><p>Chemotherapy, radiation, immunotherapy, targeted therapy. Proton therapy and CyberKnife at NABH-certified cancer centres.</p><div class="treat-meta"><span class="tag tag-green">From $3,500</span><span class="tag tag-blue">Proton Therapy</span></div></div>
+    <div class="treat-card"><div class="treat-icon">💊</div><h3>Organ Transplants</h3><p>Liver, kidney, bone marrow, heart and lung. Success rates matching top US centres at a fraction of the cost.</p><div class="treat-meta"><span class="tag tag-green">From $18,000</span><span class="tag tag-blue">All Major Organs</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🧬</div><h3>Fertility & IVF</h3><p>IVF, ICSI, egg freezing, surrogacy. 70% lower than UK or US, with some of Asia's highest success rates.</p><div class="treat-meta"><span class="tag tag-green">From $2,500</span><span class="tag tag-blue">High Success Rate</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🦷</div><h3>Dental Treatments</h3><p>Implants, veneers, crowns, full-mouth rehabilitation. Save 70–80% vs UK or US using the same brands and materials.</p><div class="treat-meta"><span class="tag tag-green">Implants from $500</span><span class="tag tag-blue">Same-day available</span></div></div>
+    <div class="treat-card"><div class="treat-icon">👁️</div><h3>Ophthalmology</h3><p>Bladeless LASIK, cataract, retinal detachment, cornea transplant. Using ZEISS and ALCON equipment identical to UK facilities.</p><div class="treat-meta"><span class="tag tag-green">LASIK from $400</span><span class="tag tag-blue">Bladeless LASIK</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🏋️</div><h3>Bariatric & Weight Loss Surgery</h3><p>Gastric sleeve, bypass, lap band. IFSO-certified surgeons. Comprehensive nutritional support included.</p><div class="treat-meta"><span class="tag tag-green">From $4,000</span><span class="tag tag-blue">IFSO Certified</span></div></div>
+    <div class="treat-card"><div class="treat-icon">💆</div><h3>Ayurveda & Wellness</h3><p>Panchakarma detox, chronic disease management. Kerala, Rishikesh and Mysore — 7 to 28-day residential programmes.</p><div class="treat-meta"><span class="tag tag-green">From $800</span><span class="tag tag-blue">7–28 Day Programs</span></div></div>
+    <div class="treat-card"><div class="treat-icon">💉</div><h3>Cosmetic & Plastic Surgery</h3><p>Rhinoplasty, liposuction, breast augmentation, hair transplant. ISAPS member surgeons with European training.</p><div class="treat-meta"><span class="tag tag-green">From $1,500</span><span class="tag tag-blue">Board Certified</span></div></div>
+    <div class="treat-card"><div class="treat-icon">🫁</div><h3>Pulmonology & Lung</h3><p>Lung cancer, COPD, lung transplant. Advanced VATS and bronchial thermoplasty. Latest robotic surgical systems.</p><div class="treat-meta"><span class="tag tag-green">From $3,000</span><span class="tag tag-blue">Advanced VATS</span></div></div>
+  </div></div></section>
+  <section class="cta-band"><div class="container"><h2>Not sure which treatment you need?</h2><p>Share your reports and our specialists will guide you — free, within 24 hours.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get Free Medical Opinion</button><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Us</button></div></div></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOSPITALS PAGE (abbreviated for space)
+══════════════════════════════════════════ -->
+<div class="page" id="page-hospitals">
+  <div style="background:linear-gradient(135deg,#0a5c3e,var(--green));padding:52px 0;color:#fff;">
+    <div class="container"><div class="eyebrow" style="color:#9FE1CB;">150+ Partner Hospitals</div><h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">Top Hospitals in India</h1><p style="font-size:14.5px;opacity:.85;max-width:540px;line-height:1.7;">Every hospital on HealIndia is NABH or JCI accredited. We regularly audit our partners and remove those who don't meet our standards.</p></div>
+  </div>
+  <section class="section"><div class="container">
+    <div class="hosp-grid">
+      <div class="hosp-card"><div class="hosp-img" style="background:var(--blue-light);">🏥<div class="hosp-accred">JCI</div></div><div class="hosp-body"><h3>Medanta – The Medicity</h3><div class="hosp-loc">📍 Gurugram, Delhi NCR · 1,600 beds</div><div class="hosp-tags"><span class="tag tag-blue">Cardiac</span><span class="tag tag-blue">Oncology</span><span class="tag tag-blue">Neuro</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">Founded by legendary cardiac surgeon Dr. Naresh Trehan. Ranked #1 in North India for cardiac surgery. Dedicated international patient wing.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.9</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+      <div class="hosp-card"><div class="hosp-img" style="background:var(--green-light);">🏥<div class="hosp-accred">JCI</div></div><div class="hosp-body"><h3>Apollo Hospitals</h3><div class="hosp-loc">📍 Chennai, Delhi, Mumbai, Hyderabad</div><div class="hosp-tags"><span class="tag tag-blue">Multi-specialty</span><span class="tag tag-blue">Transplant</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">Asia's largest healthcare group. Apollo Chennai is famous globally for heart and liver transplants. English-speaking coordinators at every branch.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.8</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+      <div class="hosp-card"><div class="hosp-img" style="background:#EEEDFE;">🏥<div class="hosp-accred">NABH</div></div><div class="hosp-body"><h3>Fortis Memorial Research Institute</h3><div class="hosp-loc">📍 Gurugram, Delhi NCR · 1,000 beds</div><div class="hosp-tags"><span class="tag tag-blue">Neurology</span><span class="tag tag-blue">Ortho</span><span class="tag tag-blue">Robotics</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">Pioneers of robotic surgery in India. Da Vinci robotic suite. Dedicated international patient wing with translators in 12 languages.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.8</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+      <div class="hosp-card"><div class="hosp-img" style="background:var(--gold-light);">🏥<div class="hosp-accred">JCI</div></div><div class="hosp-body"><h3>Max Super Specialty Hospital</h3><div class="hosp-loc">📍 Saket, Delhi · 500 beds</div><div class="hosp-tags"><span class="tag tag-blue">Transplant</span><span class="tag tag-blue">IVF</span><span class="tag tag-blue">Oncology</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">India's leading destination for liver transplants and complex oncology. High-volume bone marrow transplant programme.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.7</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+      <div class="hosp-card"><div class="hosp-img" style="background:var(--blue-light);">🏥<div class="hosp-accred">JCI</div></div><div class="hosp-body"><h3>Narayana Health City</h3><div class="hosp-loc">📍 Bangalore · 5,000 beds</div><div class="hosp-tags"><span class="tag tag-blue">Cardiac</span><span class="tag tag-blue">Paediatric</span><span class="tag tag-blue">Transplant</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">World's largest cardiac surgery centre by volume. 35 heart surgeries a day with outcomes matching the Cleveland Clinic at 1/10th the cost.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.9</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+      <div class="hosp-card"><div class="hosp-img" style="background:var(--green-light);">🏥<div class="hosp-accred">JCI</div></div><div class="hosp-body"><h3>Kokilaben Dhirubhai Ambani Hospital</h3><div class="hosp-loc">📍 Mumbai · 750 beds</div><div class="hosp-tags"><span class="tag tag-blue">Cardiac</span><span class="tag tag-blue">Cancer</span><span class="tag tag-blue">CyberKnife</span></div><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">CyberKnife centre, proton beam therapy and a 24/7 international patient helpdesk. One of Mumbai's most sophisticated facilities.</p><div class="hosp-footer"><div class="stars">★★★★★ 4.8</div><button class="hosp-btn" onclick="openModal()">Enquire Now</button></div></div></div>
+    </div>
+  </div></section>
+  <section class="cta-band"><div class="container"><h2>Not sure which hospital is right for you?</h2><p>Tell us your condition and we'll match you to the best hospital and surgeon for your specific case — free.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get Hospital Recommendation</button><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Us</button></div></div></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DOCTORS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-doctors">
+  <div class="doc-hero"><div class="container"><div class="eyebrow" style="color:#C8B8FF;">1,000+ Verified Specialists</div><h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">Our Doctors</h1><p style="font-size:14.5px;opacity:.85;max-width:540px;line-height:1.7;">UK &amp; local partner doctors for pre-travel and follow-up. India specialists for your surgery. All verified, board-certified, and English-fluent.</p></div></div>
+  <section class="section"><div class="container">
+    <div class="doc-section-title">🇬🇧 🇦🇪 🌍 Partner Doctors in Your Country — Pre-travel &amp; Follow-up</div>
+    <p style="font-size:13.5px;color:var(--soft);margin-bottom:20px;line-height:1.65;">These doctors consult you before you travel to India and conduct your follow-up appointments after you return home — so you're supported by a familiar face in your own country.</p>
+    <div class="doc-grid" style="margin-bottom:40px;">
+      <div class="doc-card"><div class="doc-type doc-type-uk">🇬🇧 UK Partner Doctor</div><div class="doc-avatar" style="background:#EEF2FF;color:#3730A3;">RS</div><h3>Dr. Ritu Sharma</h3><div class="doc-spec">Orthopaedic Consultant</div><div class="doc-hosp">Birmingham, UK</div><div class="doc-exp">FRCS (Orth) · University of Birmingham</div><div class="doc-qual"><span class="tag tag-blue">Pre-travel consult</span><span class="tag tag-blue">Post-op follow-up</span></div><button class="doc-btn" onclick="openModal()">Book UK Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-uk">🇬🇧 UK Partner Doctor</div><div class="doc-avatar" style="background:#FDF4FF;color:#7E22CE;">PB</div><h3>Dr. Priya Bhatia</h3><div class="doc-spec">Reproductive Medicine</div><div class="doc-hosp">London, UK</div><div class="doc-exp">MRCOG · IVF Specialist</div><div class="doc-qual"><span class="tag tag-blue">Pre-IVF assessment</span><span class="tag tag-blue">Post-transfer care</span></div><button class="doc-btn" onclick="openModal()">Book UK Consultation</button></div>
+      <div class="doc-card"><div class="doc-type" style="background:var(--gold-light);color:var(--gold);">🇦🇪 Gulf Partner Doctor</div><div class="doc-avatar" style="background:var(--gold-light);color:var(--gold);">AK</div><h3>Dr. Ahmed Al-Kaabi</h3><div class="doc-spec">General Medicine · Liaison</div><div class="doc-hosp">Dubai Healthcare City, UAE</div><div class="doc-exp">Arabic/English bilingual · Ex-Cleveland Clinic Abu Dhabi</div><div class="doc-qual"><span class="tag tag-gold">Arabic support</span><span class="tag tag-gold">Gulf pre-consult</span></div><button class="doc-btn" onclick="openModal()">Book Gulf Consultation</button></div>
+      <div class="doc-card"><div class="doc-type" style="background:var(--green-light);color:var(--green);">🇳🇬 Nigeria Partner Doctor</div><div class="doc-avatar" style="background:var(--green-light);color:var(--green);">CO</div><h3>Dr. Chukwuemeka Obi</h3><div class="doc-spec">Medicine · Nigeria Liaison</div><div class="doc-hosp">Lagos, Nigeria</div><div class="doc-exp">15 years experience · Nigeria Medical Council</div><div class="doc-qual"><span class="tag tag-green">Nigeria intake</span><span class="tag tag-green">WhatsApp consult</span></div><button class="doc-btn" onclick="openModal()">Book Nigeria Consultation</button></div>
+    </div>
+
+    <div class="doc-section-title">🇮🇳 India Specialists — Your Surgical Team</div>
+    <div class="doc-grid">
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:var(--blue-light);color:var(--blue);">NT</div><h3>Dr. Naresh Trehan</h3><div class="doc-spec">Cardiovascular Surgery</div><div class="doc-hosp">Medanta, Gurugram</div><div class="doc-exp">42 years · 15,000+ surgeries</div><div class="doc-qual"><span class="tag tag-blue">AIIMS Delhi</span><span class="tag tag-blue">NYU Medical</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:var(--green-light);color:var(--green);">RP</div><h3>Dr. Ramakanta Panda</h3><div class="doc-spec">Cardiac Surgery</div><div class="doc-hosp">Asian Heart Institute, Mumbai</div><div class="doc-exp">38 years · 12,000+ surgeries</div><div class="doc-qual"><span class="tag tag-blue">AIIMS</span><span class="tag tag-blue">Univ. of Michigan</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:#EEEDFE;color:#534AB7;">AR</div><h3>Dr. Ashok Rajgopal</h3><div class="doc-spec">Orthopedics &amp; Knee Replacement</div><div class="doc-hosp">Medanta &amp; Fortis, Delhi NCR</div><div class="doc-exp">30 years · 30,000+ knee replacements</div><div class="doc-qual"><span class="tag tag-blue">Royal College London</span><span class="tag tag-blue">Harvard</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:var(--gold-light);color:var(--gold);">SS</div><h3>Dr. Sandeep Vaishya</h3><div class="doc-spec">Neurosurgery &amp; Spine</div><div class="doc-hosp">Fortis Hospital, New Delhi</div><div class="doc-exp">25 years · 12,000+ spine surgeries</div><div class="doc-qual"><span class="tag tag-blue">AIIMS</span><span class="tag tag-blue">Zurich University</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:var(--blue-light);color:var(--blue);">AS</div><h3>Dr. A. S. Soin</h3><div class="doc-spec">Liver Transplant &amp; HPB Surgery</div><div class="doc-hosp">Medanta, Gurugram</div><div class="doc-exp">28 years · 4,000+ liver transplants</div><div class="doc-qual"><span class="tag tag-blue">King's College London</span><span class="tag tag-blue">Cambridge</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+      <div class="doc-card"><div class="doc-type doc-type-india">🇮🇳 India Specialist</div><div class="doc-avatar" style="background:var(--green-light);color:var(--green);">PS</div><h3>Dr. Priya Selvaraj</h3><div class="doc-spec">Fertility &amp; IVF</div><div class="doc-hosp">GG Hospital, Chennai</div><div class="doc-exp">22 years · 8,000+ IVF cycles</div><div class="doc-qual"><span class="tag tag-blue">JIPMER</span><span class="tag tag-blue">Belgium, Leuven</span></div><button class="doc-btn" onclick="openModal()">Request Consultation</button></div>
+    </div>
+  </div></section>
+  <section class="cta-band"><div class="container"><h2>Find the right specialist for your condition</h2><p>Share your diagnosis and we'll connect you with the most experienced doctor in India for your case.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get Doctor Recommendation</button><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Our Team</button></div></div></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COST GUIDE
+══════════════════════════════════════════ -->
+<div class="page" id="page-cost">
+  <div style="background:linear-gradient(135deg,#7A3B10,#C4870A);padding:52px 0;color:#fff;">
+    <div class="container"><div class="eyebrow" style="color:#FFD580;">Full Transparency</div><h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">Medical Cost Guide</h1><p style="font-size:14.5px;opacity:.88;max-width:540px;line-height:1.7;">All costs include surgery, anaesthesia, hospital stay, aftercare facility, and 12-month insurance. No hidden fees.</p></div>
+  </div>
+  <section class="section"><div class="container">
+    <div class="insure-band" style="margin-bottom:40px;"><div style="font-size:40px;">💰</div><div><h3 style="font-family:var(--font-head);font-size:20px;margin-bottom:6px;color:#fff;">HealIndia prices are all-inclusive</h3><p style="font-size:13.5px;opacity:.85;color:#fff;">Our quotes include surgery, hospital stay, aftercare facility, case management, and 12-month post-surgery insurance. Compare like-for-like — most competitors quote surgery only.</p></div><button class="btn btn-white" onclick="openModal()">Get My Personalised Quote</button></div>
+    <div class="cost-table-wrap">
+      <table class="cost-table">
+        <thead><tr><th>Procedure</th><th>USA</th><th>UK</th><th>Singapore</th><th>🇮🇳 HealIndia (all-in)</th><th>You Save</th></tr></thead>
+        <tbody>
+          <tr><td>Cardiac Bypass Surgery</td><td>$130,000</td><td>£55,000</td><td>$25,000</td><td class="cost-india">$7,000 – $9,000</td><td><span class="savings-badge">Up to 95%</span></td></tr>
+          <tr><td>Knee Replacement (bilateral)</td><td>$45,000</td><td>£20,000</td><td>$14,000</td><td class="cost-india">$5,500 – $7,500</td><td><span class="savings-badge">Up to 88%</span></td></tr>
+          <tr><td>Liver Transplant</td><td>$300,000</td><td>£120,000</td><td>$70,000</td><td class="cost-india">$22,000 – $30,000</td><td><span class="savings-badge">Up to 92%</span></td></tr>
+          <tr><td>IVF / Fertility Cycle</td><td>$20,000</td><td>£12,000</td><td>$9,000</td><td class="cost-india">$3,000 – $4,500</td><td><span class="savings-badge">Up to 85%</span></td></tr>
+          <tr><td>Spinal Fusion</td><td>$80,000</td><td>£35,000</td><td>$20,000</td><td class="cost-india">$8,000 – $11,000</td><td><span class="savings-badge">Up to 90%</span></td></tr>
+          <tr><td>Dental Implant (per tooth)</td><td>$4,500</td><td>£2,800</td><td>$2,500</td><td class="cost-india">$500 – $900</td><td><span class="savings-badge">Up to 85%</span></td></tr>
+          <tr><td>Brain Tumour Surgery</td><td>$120,000</td><td>£55,000</td><td>$30,000</td><td class="cost-india">$8,000 – $14,000</td><td><span class="savings-badge">Up to 90%</span></td></tr>
+          <tr><td>Bariatric Surgery (Sleeve)</td><td>$25,000</td><td>£10,000</td><td>$12,000</td><td class="cost-india">$4,500 – $7,000</td><td><span class="savings-badge">Up to 82%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin-top:14px;">* HealIndia prices are all-inclusive: surgery, hospital stay, aftercare facility, case manager, and 12-month insurance. Flights and visa not included. Contact us for a personalised quote.</p>
+  </div></section>
+  <section class="cta-band"><div class="container"><h2>Get an exact all-inclusive quote for your case</h2><p>Share your reports and we'll send you a detailed cost estimate within 24 hours — free, with no obligation.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get My Free Cost Estimate</button><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp for Instant Quote</button></div></div></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PATIENT STORIES
+══════════════════════════════════════════ -->
+<div class="page" id="page-stories">
+  <div class="stories-hero"><div class="container"><div class="eyebrow" style="color:#9FE1CB;">Verified Patient Reviews</div><h1 style="font-family:var(--font-head);font-size:34px;font-weight:700;margin-bottom:10px;">Patient Stories</h1><p style="font-size:14.5px;opacity:.82;max-width:540px;line-height:1.7;margin-top:10px;">40,000+ patients from 50+ countries. Here are a few of their stories — in their own words.</p></div></div>
+  <section class="section"><div class="container">
+    <div class="rating-bar">
+      <div><div class="rating-num">4.9</div><div class="rating-stars">★★★★★</div><div class="rating-count">1,200+ verified patient reviews</div></div>
+      <div style="color:rgba(255,255,255,0.85);max-width:380px;font-size:14px;line-height:1.7;">Rated Excellent across Trustpilot, Google Reviews, and patient forums in the UK, UAE, Nigeria, and Australia.</div>
+      <button class="btn btn-white" onclick="openModal()">Start Your Own Story →</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;">
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:var(--blue-light);color:var(--blue);">JM</div><div><div class="testi-name">James Mitchell</div><div class="testi-meta">🇦🇺 Melbourne, Australia · 64 years old</div><div class="testi-verified">✓ Verified patient · Treated at Medanta, Jan 2025</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"I saved $112,000. And the care was better than anything I'd experienced in Australia."</div><div class="testi-text">"I was quoted $120,000 for my heart bypass in Australia with a four-month wait. My family couldn't afford that. My daughter found HealIndia. Within 24 hours we had a video call with the surgeon at Medanta. The quote was $7,800 — all-in, including the aftercare centre. The aftercare facility was a revelation. A physiotherapist every morning, a nutritionist who actually asked about my food preferences, and a nurse who checked on me twice a night. I flew home 12 days later. My cardiologist in Melbourne said the outcome was textbook. I'm 64 and I feel better than I have in a decade."</div><span class="testi-procedure">CABG Cardiac Bypass Surgery</span><span class="testi-savings">Saved $112,000</span><span class="testi-hospital">🏥 Medanta – The Medicity, Gurugram</span></div>
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:var(--green-light);color:var(--green);">FA</div><div><div class="testi-name">Fatima Al-Rashidi</div><div class="testi-meta">🇴🇲 Muscat, Oman · 33 years old</div><div class="testi-verified">✓ Verified patient · Treated at Apollo, Chennai, Nov 2024</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"Two failed IVF cycles at home. India gave us the miracle we'd given up on."</div><div class="testi-text">"My husband and I tried IVF twice in Oman. Both failed. The financial and emotional toll was almost too much. Then a friend who'd had the same experience told us about HealIndia. Within two days of sending my reports, I had a WhatsApp video call with Dr. Priya Selvaraj in Chennai. She was the first doctor who didn't dismiss how I felt. She sat with me for an hour on that first call. Our third cycle worked. I am now 34 weeks pregnant. My husband cried for the first time in his life when he saw the scan. We owe HealIndia everything."</div><span class="testi-procedure">IVF / ICSI · Donor Eggs</span><span class="testi-hospital">🏥 Apollo Hospitals, Chennai</span></div>
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:#EEEDFE;color:#534AB7;">RB</div><div><div class="testi-name">Robert Beaumont</div><div class="testi-meta">🇬🇧 Manchester, UK · 63 years old</div><div class="testi-verified">✓ Verified patient · Treated at Fortis, Gurugram, Mar 2025</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"18 months on the NHS list. HealIndia had me walking again in 3 weeks."</div><div class="testi-text">"Two years of constant pain. The NHS consultant said I'd wait another 18 months minimum. My GP said the same. I was desperate. HealIndia arranged both knees replaced at Fortis — total cost £4,900, which includes the aftercare centre and 12-month insurance. The grab bars in the bathroom, the physiotherapist who came twice a day, the way the nurses actually smiled at you — I haven't experienced that quality of care even in private UK hospitals. I walked 5km this morning without a stick. I'm 63."</div><span class="testi-procedure">Bilateral Knee Replacement</span><span class="testi-savings">Saved £31,100</span><span class="testi-hospital">🏥 Fortis Memorial Research Institute, Gurugram</span></div>
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:var(--gold-light);color:var(--gold);">MO</div><div><div class="testi-name">Moses Okonkwo</div><div class="testi-meta">🇳🇬 Lagos, Nigeria · Father of patient</div><div class="testi-verified">✓ Verified patient · Treated at Max Hospital, Delhi, Aug 2024</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"The US wanted $280,000. HealIndia got my son treated for $26,000. He is alive."</div><div class="testi-text">"My son needed a liver transplant. The only quote we got from a US hospital was $280,000 — impossible for our family. A doctor friend told us India was our best option. I was afraid — I had never left Nigeria. HealIndia's Nigeria coordinator, Dr. Obi, called me personally. He walked me through everything. The visa, the flights, the hospital. My son is alive. He is healthy. He finished his secondary school exams last month. I tell every Nigerian I know: HealIndia saved my son's life."</div><span class="testi-procedure">Paediatric Liver Transplant</span><span class="testi-savings">Saved $254,000</span><span class="testi-hospital">🏥 Max Super Speciality Hospital, Delhi</span></div>
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:var(--blue-light);color:var(--blue);">LT</div><div><div class="testi-name">Linda Thompson</div><div class="testi-meta">🇺🇸 Dallas, Texas, USA · 52 years old</div><div class="testi-verified">✓ Verified patient · Treated at Kokilaben, Mumbai, Feb 2025</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"My US insurance was going to leave me with $70,000 in debt. India left me cancer-free."</div><div class="testi-text">"Breast cancer diagnosis. My US insurance would have left me with $70,000 out-of-pocket even after coverage. I couldn't do it to my family. HealIndia found me Kokilaben Hospital in Mumbai — exact same targeted therapy, same protocol my US oncologist had recommended, but at $14,000 total. Six cycles of chemotherapy, surgery, reconstruction. The oncology team there was extraordinary. I'm in complete remission. My US oncologist reviewed my discharge summary and said the treatment protocol was flawless."</div><span class="testi-procedure">Breast Cancer · Chemotherapy &amp; Surgery</span><span class="testi-savings">Saved $76,000+</span><span class="testi-hospital">🏥 Kokilaben Dhirubhai Ambani Hospital, Mumbai</span></div>
+      <div class="testi-deep-card"><div class="testi-top"><div class="testi-avatar" style="background:var(--green-light);color:var(--green);">AK</div><div><div class="testi-name">Ahmed Al-Kuwari</div><div class="testi-meta">🇶🇦 Doha, Qatar · 48 years old</div><div class="testi-verified">✓ Verified patient · Treated at Fortis, Delhi, Dec 2024</div></div></div><div class="testi-stars">★★★★★</div><div class="testi-headline">"Qatar quoted $45,000. Germany quoted €52,000. HealIndia: $9,500. Pain-free."</div><div class="testi-text">"Three levels of spinal fusion. The quotes I got were $45,000 in Qatar and €52,000 in Germany. A colleague who had cardiac surgery in India pointed me to HealIndia. My Arabic-speaking coordinator arranged everything. The spine surgeon at Fortis had trained in Zurich — his English was perfect, he explained every step. The aftercare centre was better than any hotel I've stayed in. Daily physiotherapy. Proper food. My wife stayed in the companion room. I returned to Doha after 10 days, completely pain-free. It changed my life."</div><span class="testi-procedure">3-Level Spinal Fusion Surgery</span><span class="testi-savings">Saved $35,500+</span><span class="testi-hospital">🏥 Fortis Memorial Research Institute, Delhi</span></div>
+    </div>
+  </div></section>
+  <section class="cta-band"><div class="container"><h2>Start your own success story</h2><p>Join 40,000+ patients who have received world-class treatment in India through HealIndia.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get Free Consultation</button><button class="btn btn-wa" onclick="openWA()">💬 Chat on WhatsApp</button></div></div></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div style="background:linear-gradient(135deg,var(--dark),#1a3a5c);padding:64px 0;color:#fff;">
+    <div class="container"><div class="eyebrow" style="color:#9FE1CB;">Our Story</div><h1 style="font-family:var(--font-head);font-size:38px;font-weight:700;margin-bottom:14px;max-width:580px;line-height:1.2;">Democratising access to world-class healthcare</h1><p style="font-size:15px;opacity:.82;max-width:520px;line-height:1.75;">HealIndia was founded with a simple belief: no patient should be denied life-saving treatment because of where they were born or how much they earn.</p></div>
+  </div>
+  <section class="section section-alt"><div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div><div class="eyebrow">Our Mission</div><h2 class="section-title">Why we exist</h2><p style="font-size:14.5px;color:var(--soft);line-height:1.8;margin-bottom:14px;">Every year, millions of people in the US, UK, Africa and the Middle East are denied life-saving treatment — not because the treatment doesn't exist, but because they can't afford it or access it in time.</p><p style="font-size:14.5px;color:var(--soft);line-height:1.8;margin-bottom:14px;">India has quietly become one of the world's most sophisticated medical destinations — JCI-accredited hospitals, internationally trained doctors, the same technology as US and European centres, at 10–30% of the cost.</p><p style="font-size:14.5px;color:var(--soft);line-height:1.8;">HealIndia's job is simple: connect patients to the right care, make the journey seamless, ensure they recover properly in our aftercare centre, and protect them with 12 months of insurance when they go home.</p></div>
+      <div style="background:linear-gradient(135deg,var(--blue-light),var(--green-light));border-radius:20px;padding:36px;text-align:center;"><div style="font-family:var(--font-head);font-size:56px;font-weight:700;color:var(--blue);">40,000+</div><p style="font-size:15px;font-weight:600;color:var(--dark);margin:4px 0;">lives changed</p><p style="font-size:13px;color:var(--soft);">across 50+ countries</p><div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div style="background:#fff;border-radius:10px;padding:12px;"><div style="font-size:18px;font-weight:700;color:var(--green);">$420M+</div><div style="font-size:11px;color:var(--soft);">saved by patients</div></div><div style="background:#fff;border-radius:10px;padding:12px;"><div style="font-size:18px;font-weight:700;color:var(--blue);">150+</div><div style="font-size:11px;color:var(--soft);">partner hospitals</div></div><div style="background:#fff;border-radius:10px;padding:12px;"><div style="font-size:18px;font-weight:700;color:var(--blue);">12 mo</div><div style="font-size:11px;color:var(--soft);">post-op insurance</div></div><div style="background:#fff;border-radius:10px;padding:12px;"><div style="font-size:18px;font-weight:700;color:var(--green);">24/7</div><div style="font-size:11px;color:var(--soft);">patient support</div></div></div></div>
+    </div>
+  </div></section>
+  <section class="cta-band"><div class="container"><h2>Ready to begin?</h2><p>Share your reports and get a free opinion from India's best doctors within 24 hours.</p><div class="cta-btns"><button class="btn btn-white" onclick="openModal()">Get Free Medical Opinion</button><button class="btn btn-wa" onclick="openWA()">💬 WhatsApp Us Now</button></div></div></section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-f">Heal<span>India</span></div><p>India's most trusted medical tourism platform. End-to-end care: consultation, surgery, aftercare, and 12-month insurance. Zero commission for patients.</p></div>
+      <div class="footer-col"><h5>Treatment</h5><a href="#" onclick="showPage('treatments')">Cardiac Surgery</a><a href="#" onclick="showPage('treatments')">Orthopedics</a><a href="#" onclick="showPage('treatments')">Oncology</a><a href="#" onclick="showPage('treatments')">Transplants</a><a href="#" onclick="showPage('treatments')">Fertility / IVF</a></div>
+      <div class="footer-col"><h5>Services</h5><a href="#" onclick="showPage('aftercare')">Aftercare Centre</a><a href="#" onclick="showPage('insurance')">Post-op Insurance</a><a href="#" onclick="showPage('countries')">By Country</a><a href="#" onclick="showPage('cost')">Cost Guide</a><a href="#" onclick="showPage('stories')">Patient Stories</a></div>
+      <div class="footer-col"><h5>Contact</h5><a href="#">📧 hello@healindia.com</a><a href="#" onclick="openWA()">💬 WhatsApp Us</a><a href="#">📍 Gurugram, India</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HealIndia. All rights reserved. HIPAA & GDPR Compliant.</span><span>Zero Commission for Patients · 12-Month Post-Surgery Insurance Included</span></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-form">
+      <h3>Get your free consultation</h3>
+      <p class="modal-sub">Our medical coordinators respond within 24 hours with a personalised treatment plan and all-inclusive cost estimate.</p>
+      <input type="text" placeholder="Full name"/>
+      <input type="email" placeholder="Email address"/>
+      <input type="tel" placeholder="Phone / WhatsApp number"/>
+      <select><option value="">Your country</option><option>United Kingdom</option><option>United States</option><option>Australia</option><option>UAE / Oman / Gulf</option><option>Nigeria</option><option>Kenya / East Africa</option><option>South Africa</option><option>Singapore / Malaysia</option><option>Canada</option><option>Germany / Europe</option><option>Other</option></select>
+      <select><option value="">Treatment needed</option><option>Cardiac Surgery</option><option>Orthopedics / Joint Replacement</option><option>Cancer Treatment</option><option>Organ Transplant</option><option>Fertility / IVF</option><option>Neurology / Brain Surgery</option><option>Spine Surgery</option><option>Bariatric Surgery</option><option>Dental</option><option>Cosmetic Surgery</option><option>Other</option></select>
+      <div class="modal-divider">or reach us instantly on</div>
+      <button class="modal-wa" onclick="openWA()">💬 WhatsApp — fastest response</button>
+      <button class="modal-submit" onclick="submitForm()">Submit & Get Free Opinion →</button>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <div class="check">✅</div>
+      <h4>Request received!</h4>
+      <p>Our medical coordinator will reach out within 24 hours. Check your email and WhatsApp. You can also message us directly for a faster response.</p>
+      <button class="btn btn-wa" style="margin-top:14px;width:100%;justify-content:center;" onclick="openWA()">💬 WhatsApp Us Now for Faster Reply</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Float -->
+<button class="wa-float" onclick="openWA()">💬 Chat on WhatsApp</button>
+
+<script>
+const pageMap={home:0,treatments:1,hospitals:2,doctors:3,aftercare:4,insurance:5,cost:6,stories:7,countries:8,about:9};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const page=document.getElementById('page-'+id);
+  if(page){page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  const idx=pageMap[id];
+  if(idx!==undefined){const tabs=document.querySelectorAll('.nav-tab');if(tabs[idx])tabs[idx].classList.add('active');}
+}
+
+function showCountry(id){
+  document.querySelectorAll('.country-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.country-tab').forEach(t=>t.classList.remove('active'));
+  const panel=document.getElementById('country-'+id);
+  if(panel)panel.classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function openModal(){document.getElementById('modal').classList.add('open');document.getElementById('modal-form').style.display='block';document.getElementById('modal-success').style.display='none';}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function submitForm(){document.getElementById('modal-form').style.display='none';document.getElementById('modal-success').style.display='block';}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function openWA(){window.open('https://wa.me/919876543210?text=Hi%20HealIndia%2C%20I%27d%20like%20to%20enquire%20about%20treatment%20in%20India.','_blank');}
+
+function toggleFaq(el){
+  el.classList.toggle('open');
+  const ans=el.nextElementSibling;
+  ans.classList.toggle('open');
+}
+</script>
+</body>
+</html>
